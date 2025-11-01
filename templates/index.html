@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brain Tumor Segmentation</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+      crossorigin="anonymous"
+    />
+    <style>
+      body {
+        font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        background-color: #e9ecef;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      .navbar {
+        background-color: #343a40 !important;
+      }
+      .footer {
+        background-color: #343a40;
+        color: white;
+        padding: 1.5rem 0;
+        text-align: center;
+        margin-top: auto;
+      }
+      .hero-section {
+        background: linear-gradient(45deg, #007bff, #0056b3);
+        color: white;
+        padding: 4rem 0;
+        margin-bottom: 2rem;
+        border-radius: 0.5rem;
+      }
+      .card {
+        border: none;
+        border-radius: 0.75rem;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease-in-out;
+      }
+      .card:hover {
+        transform: translateY(-0.5rem);
+        box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+      }
+      .form-control, .form-select, .btn {
+        border-radius: 0.3rem;
+      }
+      .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+      }
+      .btn-primary:hover {
+        background-color: #0056b3;
+        border-color: #0056b3;
+      }
+      .alert {
+        border-radius: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="/">Brain Tumor Segmentation</a>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+      <div class="hero-section text-center">
+        <h1 class="display-4">Welcome to Brain Tumor Segmentation</h1>
+        <p class="lead">Upload an image or pick from our dataset to get started.</p>
+      </div>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="alert alert-danger" role="alert">
+            <ul class="list-unstyled mb-0">
+              {% for m in messages %}
+                <li>{{ m }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <div class="row justify-content-center">
+        <div class="col-md-8">
+          <div class="card mb-4">
+            <div class="card-body">
+              <h3 class="card-title text-center mb-4">UPLOAD IMAGE</h3>
+              <form action="/upload" method="post" enctype="multipart/form-data">
+                <div class="input-group mb-3">
+                  <input type="file" name="image_file" accept="image/*" class="form-control" />
+                  <button type="submit" class="btn btn-primary">Upload</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <h3 class="card-title text-center mb-4">PICK IMAGE FROM DATASET</h3>
+              <form action="/upload" method="post">
+                <div class="input-group mb-3">
+                  <select name="image_name" class="form-select">
+                    <option value="">-- choose --</option>
+                    {% for img in images %}
+                      <option value="{{ img }}">{{ img }}</option>
+                    {% endfor %}
+                  </select>
+                  <button type="submit" class="btn btn-primary">Upload</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        
+      </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+      crossorigin="anonymous"
+    ></script>
+
+
+
+  </body>
+</html>

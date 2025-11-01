@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Result</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
+      crossorigin="anonymous"
+    />
+    <style>
+      body {
+        font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        background-color: #e9ecef;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      .navbar {
+        background-color: #343a40 !important;
+      }
+      .footer {
+        background-color: #343a40;
+        color: white;
+        padding: 1.5rem 0;
+        text-align: center;
+        margin-top: auto;
+      }
+      .card {
+        border: none;
+        border-radius: 0.75rem;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease-in-out;
+      }
+      .card:hover {
+        transform: translateY(-0.5rem);
+        box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15);
+      }
+      .img-fluid {
+        max-height: 300px; /* Limit image height */
+        object-fit: contain; /* Ensure image fits within bounds */
+      }
+      .btn-secondary {
+        background-color: #6c757d;
+        border-color: #6c757d;
+      }
+      .btn-secondary:hover {
+        background-color: #5a6268;
+        border-color: #545b62;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container">
+        <a class="navbar-brand" href="/">Brain Tumor Segmentation</a>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+      <h1 class="my-4 text-center">Segmentation Result</h1>
+      <p class="text-center"><a href="/" class="btn btn-secondary">Back to Upload</a></p>
+
+      {% if not tumor_found %}
+      <div class="alert alert-warning text-center" role="alert">
+        Tumor Not Found
+      </div>
+      {% else %}
+      <div class="alert alert-success text-center" role="alert">
+        Tumor Found
+      </div>
+      {% endif %}
+
+      <div class="row mt-4 justify-content-center">
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title text-center mb-3">Input Image</h3>
+              {% if uploaded_url %}
+                <img src="{{ uploaded_url }}" alt="uploaded" class="img-fluid mx-auto d-block" />
+              {% else %}
+                <p class="text-center">Uploaded image not available for preview: {{ uploaded_name }}</p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title text-center mb-3">Mask</h3>
+              {% if mask_url %}
+                <img src="{{ mask_url }}" alt="mask" class="img-fluid mx-auto d-block" />
+              {% else %}
+                <p class="text-center">Mask file not found: {{ mask_name }}</p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <div class="card-body d-flex flex-column">
+              <h3 class="card-title text-center mb-3">FCM Segmentation</h3>
+              {% if fcm_url %}
+                <img src="{{ fcm_url }}" alt="fcm segmentation" class="img-fluid mx-auto d-block" />
+              {% else %}
+                <p class="text-center">FCM segmentation failed or not available.</p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        
+      </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
